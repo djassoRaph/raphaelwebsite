@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Porte-Jardin: a farm on a retired aircraft carrier | Raphaël Reck</title>
-<meta name="description" content="A concept plan with a 3D model: ask a state for an aircraft carrier it no longer wants, and make it a farm that grows food and makes fresh water at sea.">
+<title>Porte-Jardin, the full plan | Raphaël Reck</title>
+<meta name="description" content="The full plan behind Porte-Jardin, a farm on a retired aircraft carrier: 14 chapters, the sums you can change, and every source.">
+<meta name="robots" content="noindex">
 <meta name="author" content="Raphaël Reck">
-<link rel="canonical" href="https://raphaelreck.com/roots-time/porte-jardin/">
+<link rel="canonical" href="https://raphaelreck.com/porte-jardin/plan/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="llmr" type="application/json" href="/llmr.json">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Porte-Jardin: a farm on a retired aircraft carrier">
-<meta property="og:description" content="A concept plan with a 3D model: ask a state for an aircraft carrier it no longer wants, and make it a farm that grows food and makes fresh water at sea.">
-<meta property="og:url" content="https://raphaelreck.com/roots-time/porte-jardin/">
+<meta property="og:title" content="Porte-Jardin, the full plan">
+<meta property="og:description" content="The full plan behind Porte-Jardin, a farm on a retired aircraft carrier: 14 chapters, the sums you can change, and every source.">
+<meta property="og:url" content="https://raphaelreck.com/porte-jardin/plan/">
 <meta property="og:site_name" content="Raphaël Reck">
-<meta property="og:image" content="https://raphaelreck.com/roots-time/porte-jardin/cover.jpg">
+<meta property="og:image" content="https://raphaelreck.com/porte-jardin/cover.jpg">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="649">
 <meta property="og:image:alt" content="The Porte-Jardin at anchor off Brittany: greenhouses along the flight deck, two tidal turbines seen through the water.">
@@ -23,13 +26,14 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Porte-Jardin: a farm on a retired aircraft carrier",
-  "description": "A concept plan with a 3D model: ask a state for an aircraft carrier it no longer wants, and make it a farm that grows food and makes fresh water at sea.",
-  "image": "https://raphaelreck.com/roots-time/porte-jardin/cover.jpg",
+  "headline": "Porte-Jardin, the full plan",
+  "description": "The full plan behind Porte-Jardin, a farm on a retired aircraft carrier: 14 chapters, the sums you can change, and every source.",
+  "image": "https://raphaelreck.com/porte-jardin/cover.jpg",
   "dateCreated": "2026-12-31",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
+    "@id": "https://raphaelreck.com/#person",
     "name": "Raphaël Reck",
     "url": "https://raphaelreck.com/"
   },
@@ -39,7 +43,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://raphaelreck.com/roots-time/porte-jardin/"
+    "@id": "https://raphaelreck.com/porte-jardin/plan/"
   }
 }
 </script>
@@ -50,20 +54,20 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v-4d41369b/css/site.css">
+<link rel="stylesheet" href="../v-01cf32c4/css/site.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three-0.170.0/build/three.module.min.js",
+    "three/addons/": "../vendor/three-0.170.0/examples/jsm/"
+  }
+}
+</script>
 <style>
 .homeward { margin: 0 0 1.1rem; font-size: 0.95rem; color: var(--ink-2); }
 .homeward a { white-space: nowrap; }
 .colophon p + p { margin-top: 0.5rem; }
 </style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three-0.170.0/build/three.module.min.js",
-    "three/addons/": "./vendor/three-0.170.0/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body>
 <div class="app">
@@ -101,7 +105,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     <div class="dossier-inner">
 
       <header class="cover" id="top" data-view="ship" data-mode="harvest">
-        <p class="homeward">An idea from <a href="../manifesto.html">Roots Time Corporation</a>, by <a href="/">Raphaël Reck</a></p>
+        <p class="homeward">The full plan. <a href="../">Read the short version</a>, by <a href="/">Raphaël Reck</a></p>
         <h1>Porte-Jardin</h1>
         <p class="claim">Ask a navy for a carrier it no longer wants. Grow food on it.</p>
         <p class="standfirst">Navies struggle to get rid of old carriers, and in 2026 one was given away. This is the plan to ask a state for hers, cleaned, and to moor her in a tidal current as a farm that makes food, fresh water and most of her own electricity, then comes home each winter to sell and to be seen.</p>
@@ -1236,14 +1240,14 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 
       <footer class="colophon">
         <p>A concept plan, written on 31 December 2026. Every price and yield in it is an estimate until somebody signs for it. The calculators work the sums again in the page as you move them. The text quotes the base case.</p>
-        <p>Nobody has been asked for a ship or for money yet, and this page does not ask for either. If a figure is wrong, <a href="/#contact">tell us</a>.</p>
-        <p>The 3D model runs on three.js, under its <a href="vendor/three-0.170.0/LICENSE">MIT licence</a>.</p>
+        <p>Nobody has been asked for a ship or for money yet. If you know who to call, or if a figure is wrong, <a href="/#contact">write to Raphaël</a>.</p>
+        <p>The 3D model runs on three.js, under its <a href="../vendor/three-0.170.0/LICENSE">MIT licence</a>.</p>
       </footer>
     </div>
   </main>
 
 </div>
 <div class="tip" id="tip" aria-hidden="true"></div>
-<script type="module" src="v-4d41369b/js/main.js"></script>
+<script type="module" src="../v-01cf32c4/js/main.js"></script>
 </body>
 </html>

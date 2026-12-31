@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Farm on a Retired Aircraft Carrier, in 3D | Raphaël Reck</title>
+<meta name="description" content="Navies scrap old aircraft carriers for almost nothing. A plan to ask for one, grow 892 tonnes of food a year on it, and who would pay.">
+<meta name="author" content="Raphaël Reck">
+<link rel="canonical" href="https://raphaelreck.com/porte-jardin/">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="llmr" type="application/json" href="/llmr.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Farm on a Retired Aircraft Carrier, in 3D">
+<meta property="og:description" content="Navies scrap old aircraft carriers for almost nothing. A plan to ask for one, grow 892 tonnes of food a year on it, and who would pay.">
+<meta property="og:url" content="https://raphaelreck.com/porte-jardin/">
+<meta property="og:site_name" content="Raphaël Reck">
+<meta property="og:image" content="https://raphaelreck.com/porte-jardin/cover.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="649">
+<meta property="og:image:alt" content="The Porte-Jardin at anchor off Brittany: greenhouses along the flight deck, two tidal turbines seen through the water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@raphaelreck">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A Farm on a Retired Aircraft Carrier, in 3D",
+  "description": "Navies scrap old aircraft carriers for almost nothing. A plan to ask for one, grow 892 tonnes of food a year on it, and who would pay.",
+  "image": "https://raphaelreck.com/porte-jardin/cover.jpg",
+  "dateCreated": "2026-12-31",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://raphaelreck.com/#person",
+    "name": "Raphaël Reck",
+    "url": "https://raphaelreck.com/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Raphaël Reck"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://raphaelreck.com/porte-jardin/"
+  }
+}
+</script>
+<script>
+// light or dark as chosen on the rest of the site
+try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t) } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v-01cf32c4/css/story.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three-0.170.0/build/three.module.min.js",
+    "three/addons/": "./vendor/three-0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="w bar" aria-label="Site"><a href="/">Raphaël Reck</a><a href="/blog/">Blog</a><a href="/roots-time/manifesto.html">Roots Time</a><a href="/cv.html">CV</a></nav>
+<main id="main">
+<header class="w top">
+  <h1>What if a retired aircraft carrier became a farm?</h1>
+  <p>Navies scrap old carriers for almost nothing. In 2026 Italy gave one away. This is a plan to ask for the next one and grow food on her. Her name would be <span class="nb">Porte-Jardin</span>.</p>
+</header>
+<figure class="hero" id="ship">
+  <picture>
+    <source media="(max-width: 760px)" srcset="v-01cf32c4/img/ship-phone.webp" type="image/webp">
+    <img src="v-01cf32c4/img/ship-1440.webp" srcset="v-01cf32c4/img/ship-1440.webp 1440w, v-01cf32c4/img/ship-2160.webp 2160w" sizes="100vw" width="2160" height="1020" fetchpriority="high" alt="The Porte-Jardin seen from the bow: trees, rows of greenhouses and a strip of solar panels on the flight deck, a tidal turbine visible through the water">
+  </picture>
+  <canvas hidden tabindex="-1" aria-label="3D model of the ship"></canvas>
+  <div class="tools">
+    <button class="b white" id="turn" type="button">Turn the ship in 3D</button>
+    <div class="views" role="group" aria-label="What to look at" hidden><button class="b white" type="button" data-view="ship" aria-pressed="true">Whole ship</button><button class="b white" type="button" data-view="inside" aria-pressed="false">Cut her open</button><button class="b white" type="button" data-view="under" aria-pressed="false">Under water</button></div>
+    <p class="say" role="status"></p>
+  </div>
+</figure>
+
+<section class="w two">
+  <div>
+    <h2>Nobody wants an old aircraft carrier</h2>
+    <p>Breakers pay a few million at best, and the asbestos on board makes even scrapping her hard.</p>
+    <p>Italy <a href="https://www.ilsole24ore.com/art/il-direttore-nazionale-armamenti-la-nave-garibaldi-gratis-all-indonesia-costerebbe-piu-demolirla-AIpyQT8B">did the sums on hers</a>. Keeping her cost about €5 million a year. Preparing her for the breakers would cost €19 million. Giving her away was the cheapest way out.</p>
+    <p>So the question to a navy is simple: before you scrap yours, would you give her to a farm?</p>
+  </div>
+  <dl class="prices">
+    <div><dt><b>Kitty Hawk</b>United States, 2021</dt><dd><a href="https://www.twz.com/42643/the-navys-last-conventionally-powered-aircraft-carriers-have-been-sold-for-literal-pennies">one cent</a></dd></div>
+    <div><dt><b>Principe de Asturias</b>Spain, 2017</dt><dd><a href="https://www.elindependiente.com/politica/2017/08/07/portaaviones-principe-asturias-pone-rumbo-turquia-desguace/amp/">€2.7 million</a></dd></div>
+    <div><dt><b>Viraat</b>India, 2020</dt><dd><a href="https://www.deccanherald.com/india/ins-viraat-to-be-dismantled-at-alang-in-gujarat-and-sold-as-scrap-877656.html">about $5 million</a></dd></div>
+    <div><dt><b>Sao Paulo</b>Brazil, 2023</dt><dd><a href="https://maritime-executive.com/article/brazilian-navy-sinks-the-toxic-carrier-nae-sao-paulo">about $1.9 million</a>, then refused by Turkey and sunk</dd></div>
+    <div class="gift"><dt><b>Giuseppe Garibaldi</b>Italy, 2026</dt><dd><a href="https://www.asianmilitaryreview.com/2026/10/indonesia-commissions-former-italian-carrier-as-kri-sriwijaya-foc/">given to Indonesia, free</a></dd></div>
+  </dl>
+</section>
+
+<figure class="cutaway">
+  <picture>
+    <source media="(max-width: 760px)" srcset="v-01cf32c4/img/inside-phone.webp" type="image/webp">
+    <img src="v-01cf32c4/img/inside-1440.webp" srcset="v-01cf32c4/img/inside-1440.webp 1440w, v-01cf32c4/img/inside-2160.webp 2160w" sizes="100vw" width="2160" height="900" loading="lazy" alt="The ship cut open: growing rooms, cold stores, fish tanks and fresh-water tanks on four levels under the greenhouses">
+  </picture>
+</figure>
+
+<section class="w">
+  <h2>In one year she would grow 892 tonnes of food</h2>
+  <p>Greenhouses go on the flight deck. Mushrooms and fish go below it, in the dark. She would also make fresh water for 2,000 people.</p>
+  <div class="food" aria-hidden="true"><i class="mush" style="flex:600"></i><i class="fish" style="flex:144"></i><i class="veg" style="flex:128"></i><i class="micro" style="flex:20"></i></div>
+  <ul class="key"><li class="mush"><b>600 t</b>mushrooms</li><li class="fish"><b>144 t</b>fish</li><li class="veg"><b>128 t</b>vegetables</li><li class="micro"><b>20 t</b>microgreens and seedlings</li></ul>
+</section>
+
+<section class="w two follow">
+  <div>
+    <h2>The tide does the heavy work</h2>
+    <p>Cover the whole deck in solar panels and you get 17% of the power she needs, and no garden. So turbines hang under the hull, on legs that fold up when she sails.</p>
+    <p>With four, she makes 87% of her own electricity while she is moored. Eight would do more, but they put her 590 tonnes over her weight limit.</p>
+  </div>
+  <div class="tide">
+    <p id="tide-title">Her own electricity while moored off Brittany</p>
+    <ul aria-labelledby="tide-title">
+      <li><span class="sr">No turbines: </span>7%<i style="height:5.8%"></i><b aria-hidden="true">0</b></li>
+      <li><span class="sr">2 turbines: </span>68%<i style="height:57.9%"></i><b aria-hidden="true">2</b></li>
+      <li class="on"><span class="sr">4 turbines, the plan: </span>87%<i style="height:73.7%"></i><b aria-hidden="true">4</b></li>
+      <li><span class="sr">6 turbines: </span>95.5%<i style="height:81.1%"></i><b aria-hidden="true">6</b></li>
+      <li><span class="sr">8 turbines: </span>99.7%<i style="height:84.7%"></i><b aria-hidden="true">8</b></li>
+    </ul>
+    <p class="axis" aria-hidden="true">turbines fitted</p>
+  </div>
+</section>
+
+<section class="sea"><div class="w">
+  <h2>It is not a business</h2>
+  <p class="big">She costs €25.1 million a year to run and sells €3.4 million of food, water, power and visits. That is 13%.</p>
+  <div class="bill" aria-hidden="true"><i style="width:13.4%"></i></div>
+  <p>What she sells, against what she costs in a year</p>
+  <p class="more">Hospital ships live the same way: foundations, NGOs and <a href="https://www.financialcontent.com/article/bizwire-2021-12-14-mercy-ships-receives-second-50-million-transformative-donation-from-harry-and-linda-fath">donors</a> pay, because the work is worth doing. The hull is a gift. Turning it into a farm costs about €350 million.</p>
+</div></section>
+
+<section class="w">
+  <h2>Four steps, and each one can be the last</h2>
+  <ol class="steps">
+    <li><b>€0.8 million</b><strong>A study on paper</strong><span>2027. One NGO agrees to host it.</span></li>
+    <li><b>€10 million</b><strong>A barge</strong><span>2028 to 2030. One greenhouse, one fish tank, one small turbine.</span></li>
+    <li><b>€60 million</b><strong>A ship at half scale</strong><span>2030 to 2034. An old ferry or cargo ship.</span></li>
+    <li><b>€350 million</b><strong>The aircraft carrier</strong><span>2033 to 2038. Only if the rest worked.</span></li>
+  </ol>
+</section>
+
+<section class="w follow">
+  <h2>What could sink it</h2>
+  <ul class="risk">
+    <li><b>No country gives a ship</b>Likely. Then the farm goes on a cargo ship.</li>
+    <li><b>The conversion costs too much</b>Very likely. One rebuilt for India's navy went from <a href="https://www.dnaindia.com/india/report-government-approves-revised-cost-of-2-33-billion-for-aircraft-carrier-gorshkov-1359478">$974 million to $2.33 billion</a>.</li>
+    <li><b>The big donors never come</b>Likely. Then it stops at half scale, still a working farm.</li>
+  </ul>
+</section>
+
+<section class="ask"><div class="w">
+  <h2>Do you know who to call?</h2>
+  <p class="big">The first step is small: a paper study, and one NGO to host it. Nobody has been asked yet. If you work for an NGO, a foundation, a navy or a shipyard, or know someone who does, write to me.</p>
+  <a class="b" id="write" href="/#contact">Write to Raphaël</a>
+  <p class="how">I had the idea. Claude, an AI, did the research and the sums, then checked its 243 facts a second time and corrected 51 of them. No person has checked them all yet. <a href="plan/">The full plan</a> has 14 chapters, the sums you can change, and every source.</p>
+</div></section>
+</main>
+<script type="module" src="v-01cf32c4/js/story.js"></script>
+</body>
+</html>

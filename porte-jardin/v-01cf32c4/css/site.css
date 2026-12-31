@@ -107,6 +107,7 @@ body {
   color: var(--ink);
   font: 400 17px/1.55 var(--font-body);
   overflow: hidden;
+  overflow: clip; /* hidden still lets a chapter link scroll the ship out of sight */
   -webkit-text-size-adjust: 100%;
 }
 button,
@@ -145,6 +146,7 @@ select {
   cursor: grabbing;
 }
 .dossier {
+  position: relative; /* or the hidden table head in it stretches the document */
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
