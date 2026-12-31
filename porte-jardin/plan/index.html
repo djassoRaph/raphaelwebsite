@@ -54,7 +54,7 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../v-8e052258/css/site.css">
+<link rel="stylesheet" href="../v-4b007740/css/site.css">
 <script type="importmap">
 {
   "imports": {
@@ -64,12 +64,21 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 }
 </script>
 <style>
-.homeward { margin: 0 0 1.1rem; font-size: 0.95rem; color: var(--ink-2); }
-.homeward a { white-space: nowrap; }
+/* the way back to the website: over the ship and the text, so it is there in every chapter */
+body { display: flex; flex-direction: column; }
+.app { flex: 1; min-height: 0; height: auto; }
+.sitebar { flex: none; display: flex; gap: 1.5rem; padding: 0 1.1rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--rule); font-size: 16px; }
+.sitebar a { flex: none; padding: 0.6rem 0; color: var(--ink); text-decoration: none; }
+.sitebar a:hover { text-decoration: underline; }
+.sitebar a:focus-visible { outline-offset: -3px; }
+.sitebar a:first-child { margin-right: auto; font-weight: 700; }
+@media (max-width: 520px) { .sitebar { gap: 0.9rem; font-size: 15px; } .sitebar .wide { display: none; } }
+@media print { body { display: block; } .sitebar { display: none; } }
 .colophon p + p { margin-top: 0.5rem; }
 </style>
 </head>
 <body>
+<nav class="sitebar" aria-label="Site"><a href="/">Raphaël Reck</a><a href="../">Short version</a><a href="/blog/">Blog</a><a href="/roots-time/manifesto.html">Roots Time</a><a class="wide" href="/cv.html">CV</a></nav>
 <div class="app">
 
   <div class="stage" id="stage">
@@ -105,7 +114,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
     <div class="dossier-inner">
 
       <header class="cover" id="top" data-view="ship" data-mode="harvest">
-        <p class="homeward">The full plan. <a href="../">Read the short version</a>, by <a href="/">Raphaël Reck</a></p>
         <h1>Porte-Jardin</h1>
         <p class="claim">Ask a navy for a carrier it no longer wants. Grow food on it.</p>
         <p class="standfirst">Navies struggle to get rid of old carriers, and in 2026 one was given away. This is the plan to ask a state for hers, cleaned, and to moor her in a tidal current as a farm that makes food, fresh water and most of her own electricity, then comes home each winter to sell and to be seen.</p>
@@ -1248,6 +1256,6 @@ try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light'
 
 </div>
 <div class="tip" id="tip" aria-hidden="true"></div>
-<script type="module" src="../v-8e052258/js/main.js"></script>
+<script type="module" src="../v-4b007740/js/main.js"></script>
 </body>
 </html>

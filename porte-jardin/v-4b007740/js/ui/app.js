@@ -18,6 +18,7 @@ export function startApp({ stage = null, mods = {}, query = new URLSearchParams(
   const tips = initTips(document)
   const store = initCalculators({ tips })
   const chapters = trackChapters(dossier)
+  landOnChapter(dossier)
   let scene = null
 
   // Choices in the address, used by the screenshot checks.
@@ -161,6 +162,22 @@ function initHud({ stage, store, go, fixed }) {
   })
   store.subscribe(paint)
   water()
+}
+
+// ------------------------------------------------------------------ arriving on a chapter by its address
+
+/** Fonts and charts change the heights above the chapter while the browser scrolls to it, so land again once they are in. */
+function landOnChapter(dossier) {
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1))
+  if (!target || !dossier.contains(target)) return
+  let moved = false // the reader has taken over
+  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    addEventListener(type, () => (moved = true), { once: true, passive: true, capture: true })
+  }
+  const land = () => requestAnimationFrame(() => moved || target.scrollIntoView({ behavior: 'instant', block: 'start' }))
+  land()
+  document.fonts?.ready.then(land)
+  if (document.readyState !== 'complete') addEventListener('load', land, { once: true })
 }
 
 // ------------------------------------------------------------------ which chapter is being read
