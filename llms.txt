@@ -49,7 +49,8 @@
 - [Universal Darwinism Gallery](https://raphaelreck.com/memes/laugh.html): 87 memes on survival, software, stoicism, and the absurd — curated from the floor of the internet. No rights claimed. Just vibes.
 
 ## Roots Time
+- [Porte-Jardin](https://raphaelreck.com/roots-time/porte-jardin/): A concept plan with a 3D model: ask a state for an aircraft carrier it no longer wants, and make it a farm that grows food and makes fresh water at sea.
 - [Roots Time Corporation – Manifesto](https://raphaelreck.com/roots-time/manifesto.html): The Roots Time Corporation manifesto: human-first principles, digital sovereignty, and building with purpose over profit.
 
 ## Optional
-- [LLMR site index](https://raphaelreck.com/llmr.json): all 39 pages as structured JSON (type, date, summary, keywords)
+- [LLMR site index](https://raphaelreck.com/llmr.json): all 40 pages as structured JSON (type, date, summary, keywords)

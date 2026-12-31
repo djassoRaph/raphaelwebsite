@@ -12,12 +12,12 @@
     "ct": {
       "Person": 1,
       "CollectionPage": 1,
+      "Article": 2,
       "BlogPosting": 29,
       "ProfilePage": 1,
       "Service": 2,
       "WebPage": 3,
-      "WebApplication": 1,
-      "Article": 1
+      "WebApplication": 1
     }
   },
   "p": [
@@ -68,6 +68,29 @@
       "tc": 1,
       "sd": 1,
       "h1": "Web Blog"
+    },
+    {
+      "id": "porte-jardin",
+      "u": "/roots-time/porte-jardin/",
+      "t": "Article",
+      "ti": "Porte-Jardin: a farm on a retired aircraft carrier | Raphaël Reck",
+      "sum": "A concept plan with a 3D model: ask a state for an aircraft carrier it no longer wants, and make it a farm that grows food and makes fresh water at sea.",
+      "kw": [
+        "away",
+        "carrier",
+        "farm",
+        "food",
+        "hers",
+        "million",
+        "model",
+        "plan",
+        "state",
+        "wants"
+      ],
+      "wc": 6636,
+      "rt": 33,
+      "sd": 1,
+      "h1": "Porte-Jardin"
     },
     {
       "id": "claude-code-disk-space-windows",
@@ -987,9 +1010,9 @@
     }
   ],
   "stats": {
-    "total_pages": 39,
-    "total_words": 37240,
-    "avg_read_time": 4.9,
+    "total_pages": 40,
+    "total_words": 43876,
+    "avg_read_time": 5.6,
     "pages_with_code": 18
   }
 }
