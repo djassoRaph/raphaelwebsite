@@ -90,11 +90,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://raphaelreck.com/blog/static-html-vs-svelte.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://raphaelreck.com/blog/hook-webform-submission-insert-drupal.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
