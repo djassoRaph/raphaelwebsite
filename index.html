@@ -16,6 +16,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="llmr" type="application/json" href="/llmr.json">
 
+    <style>
+      .ship-card { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 32px; padding: 0; overflow: hidden; }
+      .ship-card picture { flex: 1 1 55%; align-self: stretch; }
+      .ship-card img { display: block; width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+      .ship-card-text { flex: 1 1 45%; display: flex; flex-direction: column; gap: 16px; padding: 30px 30px 30px 0; }
+      @media (max-width: 768px) {
+        .ship-card { flex-direction: column; gap: 0; }
+        .ship-card img { min-height: 0; height: 200px; }
+        .ship-card-text { padding: 24px; }
+      }
+    </style>
+
     <meta property="og:type" content="website"/>
     <meta property="og:title" content="Raphaël Reck — Remote IT Consultant, 20+ Years"/>
     <meta property="og:description" content="Remote IT consultant with 20+ years in IT (7+ at enterprise/Fortune 500 scale — Amadeus, Orange). Backend, networks, automation, AI integration for SMBs. EN/FR."/>
@@ -142,6 +154,9 @@
       <a href="ai-automation.html" class="link-btn">
         <i class="fas fa-robot"></i> AI Automation
       </a>
+      <a href="porte-jardin/" class="link-btn">
+        <i class="fas fa-ship"></i> Aircraft Carrier Farm
+      </a>
       <a href="roots-time/manifesto.html" class="link-btn">
         <i class="fas fa-book-open"></i> Roots Time Corporation
       </a>
@@ -236,6 +251,17 @@
     <section class="featured-projects">
       <h2 class="section-title">Featured Projects</h2>
       <div class="projects-grid">
+        <a href="porte-jardin/" class="project-card ship-card">
+          <picture>
+            <img src="porte-jardin/cover.jpg" width="1440" height="649" loading="lazy" alt="An aircraft carrier at anchor with greenhouses along its flight deck and turbines under the water">
+          </picture>
+          <div class="ship-card-text">
+            <h3>A farm on a retired aircraft carrier</h3>
+            <p>Navies scrap old carriers for almost nothing. A plan to ask for one and grow food on her, with a ship you can turn in 3D.</p>
+            <span class="project-link">See Porte-Jardin <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+
         <a href="https://github.com/djassoRaph/constituant" target="_blank" rel="noopener" class="project-card">
           <div class="project-icon center">
             <i class="fas fa-landmark"></i>
@@ -314,6 +340,7 @@
           <option value="ai-automation">AI Business Automation</option>
           <option value="one-off">One-off project or fix</option>
           <option value="website">Website issue</option>
+          <option value="porte-jardin">Porte-Jardin, the aircraft carrier farm</option>
           <option value="other">Something else</option>
         </select>
 
@@ -427,6 +454,14 @@
       }
     }
 
+  // Coming from the Porte-Jardin page: its subject is already picked
+  try {
+    if (sessionStorage.getItem('enquiry') === 'porte-jardin') {
+      document.getElementById('contact-enquiry-type').value = 'porte-jardin';
+      sessionStorage.removeItem('enquiry');
+    }
+  } catch (e) {}
+
   // Contact form AJAX submission
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
@@ -507,6 +542,10 @@
   <div class="mobile-nav-section">
     <h3>Projects</h3>
     <div class="mobile-nav-links">
+      <a href="porte-jardin/" class="mobile-nav-link">
+        <i class="fas fa-ship"></i>
+        <span>Aircraft Carrier Farm</span>
+      </a>
       <a href="roots-time/manifesto.html" class="mobile-nav-link">
         <i class="fas fa-book"></i>
         <span>Roots Time Corporation</span>
