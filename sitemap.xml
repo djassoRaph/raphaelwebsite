@@ -60,6 +60,11 @@
 
   <!-- Blog posts -->
   <url>
+    <loc>https://raphaelreck.com/blog/claude-code-disk-space-windows.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://raphaelreck.com/blog/the-mouse-isnt-yours.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

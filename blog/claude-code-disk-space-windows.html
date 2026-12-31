@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Claude Code Disk Space on Windows: 139 GB, Not 4 | Raphaël Reck</title>
+
+    <meta name="description" content="My .claude folder was 4 GB. Claude Code's real footprint on Windows was 139 GB, mostly in %TEMP%\claude. Where it hides and what's safe to delete."/>
+    <link rel="canonical" href="https://raphaelreck.com/blog/claude-code-disk-space-windows.html"/>
+    <link rel="llmr" type="application/json" href="/llmr.json">
+
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article"/>
+    <meta property="og:title" content="Claude Code was using 139 GB of my disk. Only 4 GB was in .claude"/>
+    <meta property="og:description" content="87 GB of it was the same 31 MB file, copied 2,852 times by one agent session. Where Claude Code writes on Windows, and how to clean it."/>
+    <meta property="og:url" content="https://raphaelreck.com/blog/claude-code-disk-space-windows.html"/>
+    <meta property="og:image" content="https://raphaelreck.com/public/img/og-default.png"/>
+    <meta property="og:image:width" content="967"/>
+    <meta property="og:image:height" content="522"/>
+    <meta property="og:site_name" content="Raphaël Reck"/>
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:creator" content="@raphaelreck"/>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Claude Code was using 139 GB of my disk. Only 4 GB was in .claude",
+    "datePublished": "2026-10-30T00:00:00+01:00",
+    "dateModified": "2026-10-30T00:00:00+01:00",
+    "author": {
+        "@type": "Person",
+        "name": "Raphaël Reck",
+        "url": "https://raphaelreck.com"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Raphaël Reck",
+        "url": "https://raphaelreck.com",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://raphaelreck.com/public/img/logo.png",
+            "width": 507,
+            "height": 768
+        }
+    },
+    "description": "Explorer said my .claude folder was 4.19 GB. Claude Code's real footprint on Windows was about 139 GB, and 117 GB of it was one agent session's scratchpad in %TEMP%\\claude. Where Claude Code writes on Windows, what the built-in cleanup misses, and what is safe to delete.",
+    "keywords": [
+        "Claude Code",
+        "disk space",
+        "Windows",
+        "WSL",
+        "%TEMP%\\claude",
+        "scratchpad",
+        "cleanupPeriodDays",
+        "Everything",
+        "PowerToys File Locksmith",
+        "AI agents"
+    ],
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://raphaelreck.com/blog/claude-code-disk-space-windows.html"
+    },
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://raphaelreck.com/public/img/og-default.png",
+        "width": 967,
+        "height": 522
+    }
+}
+</script>
+
+    <style>
+        .post-header { margin-bottom: 1rem; }
+        .post-meta { opacity: .7; font-size: .9rem; }
+        .tag { display:inline-block; margin-right:.5rem; font-size:.8rem; padding:.15rem .5rem; border:1px solid currentColor; border-radius:999px; }
+        blockquote { border-left: 3px solid currentColor; padding-left: 1rem; margin: 1.5rem 0; opacity: .85; font-style: italic; }
+        pre { background: var(--code-bg, #f4f4f4); border-radius: .4rem; padding: 1rem; overflow-x: auto; font-size: .85rem; margin: 1.25rem 0; }
+        code { font-family: monospace; font-size: .9em; }
+        pre code { font-size: .85rem; }
+        table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: .9rem; }
+        th, td { border: 1px solid currentColor; padding: .5rem .75rem; text-align: left; }
+        th { opacity: .8; }
+        td.num, th.num { text-align: right; white-space: nowrap; }
+    </style>
+</head>
+
+<body>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <button
+    id="mobile-menu-toggle"
+    class="mobile-menu-toggle"
+    aria-label="Toggle navigation menu"
+    aria-expanded="false">
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </button>
+
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+
+  <nav id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2 class="mobile-menu-title">Navigation</h2>
+      <button id="mobile-menu-close" class="mobile-menu-close">×</button>
+    </div>
+    <div class="mobile-nav-section">
+      <h3>Main</h3>
+      <div class="mobile-nav-links">
+        <a href="../index.html" class="mobile-nav-link"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="index.html" class="mobile-nav-link"><i class="fas fa-blog"></i><span>Blog</span></a>
+        <a href="../cv.html" class="mobile-nav-link"><i class="fas fa-file-pdf"></i><span>View CV</span></a>
+      </div>
+    </div>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section">
+      <h3>Projects</h3>
+      <div class="mobile-nav-links">
+        <a href="../roots-time/manifesto.html" class="mobile-nav-link"><i class="fas fa-book"></i><span>Roots Time Corporation</span></a>
+        <a href="../monthly-support.html" class="mobile-nav-link" target="_blank" rel="noopener"><i class="fas fa-headset"></i><span>Monthly Tech Support</span></a>
+      </div>
+    </div>
+    <div class="mobile-nav-divider"></div>
+    <div class="mobile-nav-section">
+      <h3>Connect</h3>
+      <div class="mobile-nav-links">
+        <a href="https://github.com/djassoRaph" class="mobile-nav-link" target="_blank" rel="noopener"><i class="fab fa-github"></i><span>GitHub</span></a>
+        <a href="https://www.linkedin.com/in/raphael-reck-link/" class="mobile-nav-link" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><span>LinkedIn</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <nav class="nav-primary">
+      <a href="../cv.html" class="nav-btn"><i class="fas fa-file-pdf"></i> View CV</a>
+      <a href="index.html" class="nav-btn"><i class="fas fa-blog"></i> Blog</a>
+      <a href="https://www.linkedin.com/in/raphael-reck-link/" target="_blank" rel="noopener" class="nav-btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/djassoRaph" target="_blank" rel="noopener" class="nav-btn"><i class="fab fa-github"></i> GitHub</a>
+    </nav>
+    <nav class="nav-secondary">
+      <a href="../index.html" class="link-btn"><i class="fas fa-arrow-left"></i> Home Page</a>
+      <a href="../roots-time/manifesto.html" class="link-btn"><i class="fas fa-book-open"></i> Roots Time Corporation</a>
+      <a href="../monthly-support.html" class="link-btn"><i class="fas fa-headset"></i> Monthly Tech Support</a>
+    </nav>
+
+    <main>
+      <article class="blog-post">
+        <header class="post-header">
+          <h1>Claude Code was using 139 GB of my disk. Only 4 GB was in .claude</h1>
+          <p class="post-meta">
+            <time datetime="2026-10-30">October 30, 2026</time>
+            <span class="tag">AI</span>
+            <span class="tag">Claude Code</span>
+            <span class="tag">Windows</span>
+            <span class="tag">Tools</span>
+          </p>
+        </header>
+
+        <section>
+
+          <p><em>Spoiler: 87 GB of it was the same 31 MB file, copied 2,852 times.</em></p>
+
+          <hr/>
+
+          <p>I right-clicked <code>C:\Users\me\.claude</code>, hit Properties, and got 4.19 GB across 20,165 files. My first reaction was everyone's first reaction: what is this, and can I delete it?</p>
+
+          <p>There are already good posts about what lives in <code>~/.claude</code>. They're all written from a Mac. On Windows, <code>.claude</code> turned out to be the small part. So I had Claude Code measure its own footprint. Here's what it found, and how I cleaned it up.</p>
+
+          <hr/>
+
+          <h2>Claude Code writes to four places on Windows</h2>
+
+          <p>Paste this into PowerShell. It takes a minute or two if you have as much junk as I did:</p>
+
+<pre><code>$places = "$env:USERPROFILE\.claude", "$env:TEMP\claude", "$env:APPDATA\Claude", "$env:USERPROFILE\.local\share\claude"
+foreach ($p in $places) {
+  if (Test-Path $p) {
+    $s = (Get-ChildItem $p -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+    "{0,8:N1} GB  {1}" -f ($s/1GB), $p
+  }
+}</code></pre>
+
+          <table>
+            <thead>
+              <tr><th>Folder</th><th>What it holds</th><th class="num">Size</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>%USERPROFILE%\.claude</code></td><td>Transcripts, settings, skills, plugins, memory</td><td class="num">4.2 GB</td></tr>
+              <tr><td><code>%TEMP%\claude</code></td><td>A scratchpad and task output for every session</td><td class="num">124.9 GB</td></tr>
+              <tr><td><code>%APPDATA%\Claude</code></td><td>The Claude desktop app, including its Cowork VM image</td><td class="num">9.3 GB</td></tr>
+              <tr><td><code>%USERPROFILE%\.local\share\claude</code></td><td>Native installer: one binary per version</td><td class="num">0.7 GB</td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>~139 GB</strong></td></tr>
+            </tbody>
+          </table>
+
+          <p>The folder everyone writes about was 3% of the total.</p>
+
+          <hr/>
+
+          <h2>117 GB from a single session</h2>
+
+          <p>Almost all of <code>%TEMP%\claude</code> came from one folder: one session in my astrology side project, three days of work in October. Its scratchpad held 646,411 files.</p>
+
+          <p>Claude Code gives every session a scratchpad, a temp folder where the agent is told to put intermediate files. That session was testing chart rendering variants. For each variant, the agent copied the app folder into the scratchpad and opened a fresh headless Chrome to screenshot it.</p>
+
+          <p>The app folder contains <code>de440s.bsp</code>, NASA JPL's planetary ephemeris: 31 MB of binary data that tells you where Mars was in 1987. The result:</p>
+
+          <ul>
+            <li><strong>2,852 copies</strong> of <code>de440s.bsp</code>: 86.9 GB</li>
+            <li><strong>366 throwaway Chrome profiles</strong>: 9.9 GB</li>
+            <li>The other ~20 GB: 150,000 HTML files, 23,000 PNGs, 3,000 SQLite databases and more</li>
+          </ul>
+
+          <!-- GIF 1 (LICEcap, record BEFORE deleting): Everything search "de440s.bsp" showing "2,852 objects" in the status bar.
+               Save as public/img/blog/claude-disk-everything.gif and replace this comment with:
+               <img src="../public/img/blog/claude-disk-everything.gif" alt="Everything search for de440s.bsp returning 2,852 copies of the same 31 MB file inside the Claude Code temp folder" loading="lazy" width="..." height="..."/> -->
+
+          <p>Nothing was broken. The agent did exactly what it was told: put temporary files in the temporary folder. Nobody told it that a 31 MB file shouldn't be copied 2,852 times.</p>
+
+          <hr/>
+
+          <h2>Why the built-in cleanup didn't catch it</h2>
+
+          <p>Claude Code has a cleanup sweep. It deletes transcripts and session data older than <code>cleanupPeriodDays</code> (default: 30 days). It works: while I was measuring, the sweep ran and <code>projects/</code> dropped from 3.6 GB to 2.1 GB on its own.</p>
+
+          <p>But according to the docs, scratchpad files "last as long as the session's transcript". The scratchpad goes when its transcript goes. That session was eight days old. With the default setting, those 117 GB would have sat there until late November. Setting <code>cleanupPeriodDays</code> to 14 wouldn't have helped either.</p>
+
+          <p>The docs also say the operating system can clear the temp folder, "such as on restart". Windows didn't. I still had folders from December 2025 in there, left over from sessions whose transcripts were long gone.</p>
+
+          <hr/>
+
+          <h2>What's actually in .claude</h2>
+
+          <ul>
+            <li><code>projects/</code>: every session transcript, as a <code>.jsonl</code> file. My biggest was 268 MB. Deleting one only costs you <code>/resume</code> for that session.</li>
+            <li><code>projects/&lt;project&gt;/memory/</code>: Claude's auto memory, the notes it keeps across sessions. The sweep never touches it. Don't you either.</li>
+            <li><code>skills/</code>: 470 MB for me, but 463 MB of that was one skill's Python <code>.venv</code> with 12,615 files. That's where most of the "20,165 files" came from.</li>
+            <li><code>file-history/</code>: copies of files Claude edited, so you can rewind. 85 MB.</li>
+            <li><code>settings.json</code>, <code>.credentials.json</code>, <code>plugins/</code> and <code>~/.claude.json</code>: keep. The docs explicitly say not to delete them.</li>
+          </ul>
+
+          <p>One trap: <code>claude purge &lt;path&gt;</code> cleans up a project's state, but it deletes that project's auto memory too. Run it with <code>--dry-run</code> first. It also doesn't touch the temp folder, where my 117 GB was.</p>
+
+          <hr/>
+
+          <h2>The cleanup, step by step</h2>
+
+          <p><strong>1. Find the weight.</strong> The PowerShell snippet above gives you totals. For the details I use <a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a>: turn on <em>Tools → Options → Indexes → Index folder size</em>, then search <code>temp\claude\ size:&gt;20mb</code> and sort by name. The same filename hundreds of times means an agent was copying something. Searching <code>de440s.bsp</code> found all 2,852 copies in under a second.</p>
+
+          <p><strong>2. Delete the temp folder.</strong> Close every Claude Code session first (terminal, VS Code, desktop app), and copy out anything from a scratchpad you actually want to keep. Then run:</p>
+
+<pre><code>Remove-Item "$env:TEMP\claude" -Recurse -Force</code></pre>
+
+          <p>Claude Code recreates the folder when it needs it. PowerShell beats Explorer here: Explorer chokes on 600,000 files and tries to fit 117 GB into the Recycle Bin.</p>
+
+          <p>If something refuses with "file in use", use <a href="https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith" target="_blank" rel="noopener">PowerToys File Locksmith</a>: right-click the folder, choose <em>Unlock with File Locksmith</em>, and it shows which process holds the lock (typically a leftover headless Chrome or Node) and lets you end it.</p>
+
+          <!-- GIF 2 (LICEcap): the delete, or File Locksmith listing the locking process.
+               Save as public/img/blog/claude-disk-cleanup.gif, alt="Deleting the Claude Code temp folder from PowerShell, with PowerToys File Locksmith showing the process that held a lock" -->
+
+          <p><strong>3. Remove old binaries.</strong> The native installer keeps previous versions. Run <code>claude --version</code>, then delete the other folders in <code>%USERPROFILE%\.local\share\claude\versions</code>. That freed 460 MB for me.</p>
+
+          <p><strong>4. Optional: move the temp tree off C:.</strong> Set the <code>CLAUDE_CODE_TMPDIR</code> environment variable to a folder on a bigger drive, and the whole scratchpad tree lives there instead.</p>
+
+          <p><strong>5. Leave <code>%APPDATA%\Claude\vm_bundles</code> alone</strong> if you use Cowork. It's the desktop app's 7.3 GB Linux VM image, there's only one copy, and deleting it means downloading it again.</p>
+
+          <hr/>
+
+          <h2>The real fix: one paragraph in CLAUDE.md</h2>
+
+          <p>Cleaning up is a one-off. Next week the agent will do the same thing again. So the project's <code>CLAUDE.md</code> gets this:</p>
+
+<pre><code>## Scratchpad hygiene
+- Never copy app/data/ into the scratchpad. Reference the repo path instead (de440s.bsp is 31 MB).
+- Headless Chrome: reuse one --user-data-dir, or delete it after the screenshot.
+- Before you finish a task, delete what you created in the scratchpad.</code></pre>
+
+          <p>Three lines. The agent reads them every session, which is more than I can say for my own notes.</p>
+
+          <hr/>
+
+          <h2>WSL: the opposite surprise</h2>
+
+          <p>I also run Claude Code in WSL, so I expected a second mess there. <code>~/.claude</code> was 124 MB, and there was no Claude temp folder at all. My heavy agent work runs on the Windows side, and that's where the junk piled up. To check yours:</p>
+
+<pre><code>du -sh ~/.claude ${TMPDIR:-/tmp}/claude* 2&gt;/dev/null</code></pre>
+
+          <hr/>
+
+          <h2>Before and after</h2>
+
+          <table>
+            <thead>
+              <tr><th>Folder</th><th class="num">Before</th><th class="num">After</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>%TEMP%\claude</code></td><td class="num">124.9 GB</td><td class="num">TBD</td></tr>
+              <tr><td><code>.claude</code></td><td class="num">4.2 GB</td><td class="num">TBD</td></tr>
+              <tr><td><code>.local\share\claude</code></td><td class="num">0.7 GB</td><td class="num">TBD</td></tr>
+              <tr><td><code>%APPDATA%\Claude</code></td><td class="num">9.3 GB</td><td class="num">9.3 GB (left alone)</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>~139 GB</strong></td><td class="num"><strong>TBD</strong></td></tr>
+            </tbody>
+          </table>
+
+          <hr/>
+
+          <h2>What I take from it</h2>
+
+          <p>Agents have no sense of disk space. They copy whatever they're pointed at, as many times as the task needs, into whatever folder you call temporary. Check <code>%TEMP%\claude</code> after any long agent session, and use <code>CLAUDE.md</code> to tell the agent what not to copy.</p>
+
+          <p>If you're putting AI agents to work in your business and want them set up so they don't quietly fill your disks (or worse), that's what I do: <a href="../ai-automation.html">AI business automation</a>.</p>
+
+          <p>The full list of what lives in <code>.claude</code>, and what the sweep covers, is in the official docs: <a href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener">Claude Code, the .claude directory</a>.</p>
+
+          <blockquote>Tools used: <a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a> to find the files, <a href="https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith" target="_blank" rel="noopener">PowerToys File Locksmith</a> for the locked ones, and <a href="https://www.cockos.com/licecap/" target="_blank" rel="noopener">LICEcap</a> for the GIFs in this post.</blockquote>
+
+          <p>Thank <strong>you</strong> for reading.</p>
+
+        </section>
+        <br>
+        <hr>
+        <br>
+        <p><a href="index.html" class="link-btn">← Back to Blog Index</a></p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Raphael Reck  -  IT Consultant. All rights reserved.</p>
+      <p>
+        <script>
+          const user = "contact";
+          const domain = "raphaelreck.com";
+          const mail = `${user}@${domain}`;
+          document.write(`<a href='mailto:${mail}'>${mail}</a>`);
+        </script>
+      </p>
+      <p style="margin-top:.5rem; font-size:.85rem; opacity:.6;">
+        Collaborators: <a href="https://webasix.com/" target="_blank" rel="noopener">Webasix</a>
+      </p>
+      <p><a href="../fun.html">Personal &amp; Fun</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+    const icon = themeToggle.querySelector('i');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    htmlElement.setAttribute('data-theme', currentTheme);
+    updateIcon(currentTheme);
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      htmlElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateIcon(newTheme);
+    });
+    function updateIcon(theme) {
+      if (theme === 'dark') { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); }
+      else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+    }
+  </script>
+  <script src="../mobile-nav.js"></script>
+</body>
+</html>
