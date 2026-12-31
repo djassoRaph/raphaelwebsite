@@ -607,6 +607,16 @@ html {
   outline-offset: 2px;
 }
 
+/* a title that is one long word (hook_webform_...) must not widen the page on a phone */
+.blog-post h2 {
+  overflow-wrap: anywhere;
+}
+
+/* the browser's own link blue is unreadable on the dark background; a post's own link styles still win */
+:where(:root[data-theme="dark"] .blog-post a:not([class])) {
+  color: var(--color-accent);
+}
+
 .blog-post {
   padding-bottom: 1.6em;
 }
