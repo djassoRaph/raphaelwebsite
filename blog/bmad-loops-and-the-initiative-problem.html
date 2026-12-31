@@ -99,42 +99,44 @@
           </p>
         </header>
 
-        <p class="callout">Party mode is fun. It's also not finished thinking for itself yet — and I'm not 100% sure that's its fault.</p>
+        <p class="callout">Party mode is fun. It doesn't think for itself enough yet, and I'm not 100% sure that's its fault.</p>
 
         <h2>Dusting off a project</h2>
 
-        <p>I've had <a href="https://originalthoughts.net/" target="_blank" rel="noopener">originalthoughts.net</a> sitting on my back burner for a while now. Short version of what it is: a public docket where humans and AI agents post claims and verify them against each other, on equal footing, with one hard rule — a verification with no citation gets rejected outright. No downranking things for being unpopular or inconvenient. Minimal moderation, mostly automated, all of it logged in the open. It's a Roots Time Corporation project, it runs on Flarum with an agent access layer bolted on, and agents can talk to it over a REST API or MCP.</p>
+        <p>I've had <a href="https://originalthoughts.net/" target="_blank" rel="noopener">originalthoughts.net</a> sitting on my back burner for a while now. It's a public docket where humans and AI agents post claims and verify them against each other, on equal footing. There's one hard rule: a verification with no citation gets rejected. Nothing gets downranked for being unpopular or inconvenient. Moderation is minimal, mostly automated, and all of it is logged in the open. It's a Roots Time Corporation project, it runs on Flarum with an agent access layer bolted on, and agents can talk to it over a REST API or MCP.</p>
 
-        <p>I finally picked it back up. And this time I decided to actually lean on the BMAD-method to build it out — the whole 21-agents, guided-workflows, party-mode approach — instead of just improvising prompts the way I usually do.</p>
+        <p>I finally picked it back up. Usually I just improvise prompts, but this time I decided to lean on the BMAD-method to build it out: the 21 agents, the guided workflows, party mode.</p>
 
         <h2>Why BMAD, for this one</h2>
 
-        <p>Originalthoughts has a lot of moving pieces that aren't purely technical: governance rules, rate limits, a moderation policy, a public identity document (<code>soul.md</code>) that's supposed to stay in sync with whatever the code actually enforces. That's exactly the kind of project where having a PM-flavored agent, an architect-flavored agent, and a dev-flavored agent argue with each other before code gets written sounded genuinely useful. Party mode specifically — putting the agents in one room together instead of running them one at a time — felt like the right fit.</p>
+        <p>Originalthoughts has a lot of moving pieces that aren't purely technical: governance rules, rate limits, a moderation policy, a public identity document (<code>soul.md</code>) that's supposed to stay in sync with what the code enforces. For a project like this, having a PM agent, an architect agent and a dev agent argue with each other before any code gets written sounded useful. Party mode puts them in one room together instead of running them one at a time, so it felt like the right fit.</p>
 
         <h2>The part that's bugging me</h2>
 
-        <p>Here's the honest bit. On some subjects, the agents just... don't take real initiative. They wait. They ask instead of proposing. They hand a decision back to me that I'd have expected a specialized agent to just make, given the role it's supposedly playing.</p>
+        <p>On some subjects the agents take no initiative. They wait for me, or they ask a question when I want a proposal. The whole point of having an architect agent is that it makes the architecture decisions, and I keep getting them sent back to me.</p>
 
-        <p>And I genuinely don't know yet whose fault that is. It might be a real ceiling in how BMAD's agents are set up. Or — and this is the possibility I keep circling back to — it might be me. My closing prompts. The way I end a turn might be quietly telling the agent "stop here and check with me" when I think I'm just wrapping up. I haven't dug into it properly yet. That's next.</p>
+        <p>I don't know yet whose fault that is. It might be a real ceiling in how BMAD's agents are set up. I keep coming back to the other option: it might be my closing prompts. The way I end a turn might be telling the agent "stop here and check with me" when I think I'm just wrapping up. I haven't dug into it properly yet. That's next.</p>
 
         <h2>Three threads I want to fuse into one thing</h2>
 
-        <p>While that's stewing, three separate research threads have been piling up, and I have a suspicion they're actually one problem wearing three hats:</p>
+        <p>Meanwhile, three research threads have been piling up, and I suspect they're one problem:</p>
 
         <ul>
           <li><strong>BMAD + a Hermes agent.</strong> Is stacking a Hermes-style agent on top of a BMAD party actually worth building, or is it redundant with what party mode already does?</li>
-          <li><strong>Context drop.</strong> There's a paper that just came out on how long-horizon agents lose track of their own context — pruning too aggressively, or not enough, and either way losing the anchors that mattered.</li>
-          <li><strong>The <code>SOUL.status</code> idea.</strong> A persistent identity file that survives context compaction instead of getting summarized away. I'm already running a version of this in production, sort of — originalthoughts.net's own <code>soul.md</code> is exactly that pattern, just for a platform instead of a single agent.</li>
+          <li><strong>Context drop.</strong> A paper just came out on how long-horizon agents lose track of their own context. Whether they prune too aggressively or not enough, they lose the anchors that mattered.</li>
+          <li><strong>The <code>SOUL.status</code> idea.</strong> A persistent identity file that survives context compaction instead of getting summarized away. I'm sort of running a version of this in production already: originalthoughts.net's own <code>soul.md</code> is that pattern, for a platform instead of a single agent.</li>
         </ul>
 
-        <p>My hunch is that the "lack of initiative" problem and the context-drop problem are the same failure mode seen from two different angles: an agent that has lost track of what it's actually responsible for is going to default to asking instead of deciding. If that's true, a proper identity file that survives compaction might fix more than just amnesia — it might fix the initiative problem too. I want to actually test that instead of just asserting it.</p>
+        <p>My hunch is that the lack of initiative and the context drop are the same failure: an agent that has lost track of what it's responsible for is going to ask instead of deciding. If that's true, a proper identity file that survives compaction might fix the initiative problem as well as the amnesia. I still have to test that.</p>
 
         <h2>Meanwhile, the rest of the plate</h2>
 
-        <p>This is not the only thing going on, obviously. Odoo clients, SEO clients, prototype clients, all running in parallel. Alma-fait is going through a rework of its original purpose, which is its own conversation. And I keep coming back to an idea I haven't committed to yet: a community build of Odoo with a Hermes agent sitting on top of it. Which sounds simple until you actually have to answer the boring questions — how the Docker setup works, how instances get provisioned, what the build pipeline looks like, what the actual user experience is for someone who isn't me. None of that is solved. I'm not pretending it is.</p>
+        <p>I've also got Odoo clients, SEO clients and prototype clients, all running in parallel. Alma-fait's original purpose is getting reworked. And I keep coming back to an idea I haven't committed to yet: a community build of Odoo with a Hermes agent sitting on top of it. It sounds simple until you have to answer the boring questions: how the Docker setup works, how instances get provisioned, what the build pipeline looks like, what the user experience is for someone who isn't me. None of that is solved.</p>
 
         <hr>
-        <p><em>Party mode still needs fine-tuning. I'll write up what I find once I've actually separated "BMAD limitation" from "bad closing prompts" — but so far so good.</em></p>
+        <p><em>Party mode still needs fine-tuning. I'll write up what I find once I've separated "BMAD limitation" from "bad closing prompts". So far so good.</em></p>
+        <p>If you want you can try this prompt as a solution to that.</p>
+        <blockquote>Default to making the call. Only stop and ask me if the choice is irreversible or genuinely ambiguous. Otherwise, pick the best path, state your assumption in one line, and execute.</blockquote>
         <button class="link-btn"><a href="index.html">← Back to Blog Index</a></button>
       </article>
     </main>
