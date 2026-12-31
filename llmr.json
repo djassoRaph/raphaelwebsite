@@ -1,6 +1,6 @@
 {
   "v": "2.1",
-  "ts": 1798751893,
+  "ts": 1798752269,
   "s": {
     "d": "raphaelreck.com",
     "ti": "Raphaël Reck — Remote IT Consultant, 20+ Years",
@@ -39,7 +39,7 @@
         "scale",
         "years"
       ],
-      "wc": 269,
+      "wc": 276,
       "rt": 1,
       "tc": 1,
       "sd": 1,
@@ -74,20 +74,20 @@
       "u": "/porte-jardin/",
       "t": "Article",
       "ti": "A Farm on a Retired Aircraft Carrier, in 3D | Raphaël Reck",
-      "sum": "Navies scrap old aircraft carriers for almost nothing. A plan to ask for one, grow 892 tonnes of food a year on it, and who would pay.",
+      "sum": "Navies scrap old aircraft carriers for almost nothing. A plan to ask for one, grow food on it, and train volunteers and scientists at sea.",
       "kw": [
         "aircraft",
         "carrier",
+        "deck",
         "farm",
         "food",
         "grow",
+        "make",
         "million",
-        "retired",
-        "scrap",
-        "tonnes",
-        "year"
+        "people",
+        "scrap"
       ],
-      "wc": 314,
+      "wc": 469,
       "rt": 2,
       "sd": 1,
       "h1": "What if a retired aircraft carrier became a farm?"
@@ -1011,7 +1011,7 @@
   ],
   "stats": {
     "total_pages": 40,
-    "total_words": 37629,
+    "total_words": 37791,
     "avg_read_time": 4.8,
     "pages_with_code": 18
   }

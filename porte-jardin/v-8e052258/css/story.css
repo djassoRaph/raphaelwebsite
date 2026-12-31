@@ -59,6 +59,15 @@ section.follow { padding-top: 0; }
 .prices dd { margin: 0; max-width: 13em; text-align: right; font-weight: 600; }
 .prices .gift { margin-inline: -16px; padding-inline: 16px; border: 0; background: var(--tint); }
 
+.crew { display: grid; grid-template-columns: repeat(25, 1fr); gap: clamp(3px, 0.5vw, 7px); }
+.crew i { aspect-ratio: 1; border-radius: 50%; background: var(--link); }
+.crew .paid { background: var(--ink); }
+.crew-key { display: flex; flex-wrap: wrap; gap: 4px 28px; max-width: none; margin: 16px 0 0; }
+.crew-key .vol b { color: var(--link); }
+.learn { margin-top: 24px; }
+.learn li { padding: 15px 0; border-top: 1px solid var(--rule); color: var(--soft); }
+.learn b { display: block; color: var(--ink); font-weight: 600; }
+
 .food { display: flex; gap: 3px; height: 96px; margin-top: 32px; }
 .food .mush { background: var(--mush); } .food .fish { background: var(--fish); } .food .veg { background: var(--veg); } .food .micro { background: var(--micro); }
 .key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
@@ -79,7 +88,7 @@ section.follow { padding-top: 0; }
 .sea :focus-visible { outline-color: #fff; }
 .bill { height: 64px; margin: 36px 0 10px; background: var(--sea-2); }
 .bill i { display: block; height: 100%; background: #fff; }
-.sea .more { margin: 28px 0 0; }
+.sea .more { margin-top: 28px; }
 
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 40px; }
 .steps b { display: block; margin-bottom: 10px; font: 700 34px/1.1 'Source Serif 4', Georgia, serif; }
