@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-    <title>Claude Code Disk Space on Windows: 139 GB, Not 4 | Raphaël Reck</title>
+    <title>Claude Code Disk Space on Windows: 313 MB Can Become 139 GB</title>
 
-    <meta name="description" content="My .claude folder was 4 GB. Claude Code's real footprint on Windows was 139 GB, mostly in %TEMP%\claude. Where it hides and what's safe to delete."/>
+    <meta name="description" content="Claude Code is one 313 MB file, but its leftovers filled 139 GB of my Windows PC. Where they hide, what is safe to delete, and how much grew back."/>
     <link rel="canonical" href="https://raphaelreck.com/blog/claude-code-disk-space-windows.html"/>
     <link rel="llmr" type="application/json" href="/llmr.json">
 
@@ -35,7 +35,7 @@
     "@type": "BlogPosting",
     "headline": "Claude Code was using 139 GB of my disk. Only 4 GB was in .claude",
     "datePublished": "2026-10-30T00:00:00+01:00",
-    "dateModified": "2026-10-30T00:00:00+01:00",
+    "dateModified": "2027-01-02T00:00:00+01:00",
     "author": {
         "@type": "Person",
         "name": "Raphaël Reck",
@@ -83,14 +83,30 @@
         .post-meta { opacity: .7; font-size: .9rem; }
         .tag { display:inline-block; margin-right:.5rem; font-size:.8rem; padding:.15rem .5rem; border:1px solid currentColor; border-radius:999px; }
         blockquote { border-left: 3px solid currentColor; padding-left: 1rem; margin: 1.5rem 0; opacity: .85; font-style: italic; }
-        pre { background: var(--code-bg, #f4f4f4); border-radius: .4rem; padding: 1rem; overflow-x: auto; font-size: .85rem; margin: 1.25rem 0; }
-        code { font-family: monospace; font-size: .9em; }
+        pre { background: var(--color-surface-elevated); border: 1px solid var(--color-border); border-radius: .4rem; padding: 1rem; overflow-x: auto; font-size: .85rem; margin: 1.25rem 0; }
+        code { font-family: Consolas, Menlo, monospace; font-size: .92em; }
         pre code { font-size: .85rem; }
         table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: .9rem; }
-        th, td { border: 1px solid currentColor; padding: .5rem .75rem; text-align: left; }
+        th, td { border: 1px solid var(--color-border); padding: .5rem .75rem; text-align: left; }
         th { opacity: .8; }
         td.num, th.num { text-align: right; white-space: nowrap; }
-        @media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+        .blog-post { max-width: 48rem; margin: 0 auto; }
+        .blog-post h1 { line-height: 1.2; margin-bottom: .75rem; }
+        .blog-post h2 { line-height: 1.3; margin-bottom: .75rem; scroll-margin-top: 1.5rem; }
+        .blog-post section p, .blog-post section ul { margin-bottom: 1.1rem; }
+        .blog-post section li { margin: 0 0 .4rem 1.25rem; }
+        .blog-post section hr { margin: 2rem 0; border: 0; border-top: 1px solid var(--color-border); }
+        .blog-post section a { color: var(--color-accent); }
+        .blog-post p code, .blog-post li code { overflow-wrap: anywhere; }
+        @media (max-width: 768px) {
+            .blog-post { padding-top: 3rem; }
+            .blog-post h1 { font-size: 1.75rem; }
+            .blog-post h2 { scroll-margin-top: 4.5rem; }
+        }
+        @media (max-width: 600px) {
+            th, td { padding: .4rem .5rem; }
+            th.num { white-space: normal; }
+        }
     </style>
 </head>
 
@@ -223,7 +239,7 @@
         <header class="post-header">
           <h1>Claude Code was using 139 GB of my disk. Only 4 GB was in .claude</h1>
           <p class="post-meta">
-            <time datetime="2026-10-30">October 30, 2026</time>
+            <time datetime="2026-10-30">October 30, 2026</time>, updated <time datetime="2027-01-02">January 2, 2027</time>
             <span class="tag">AI</span>
             <span class="tag">Claude Code</span>
             <span class="tag">Windows</span>
@@ -236,6 +252,16 @@
           <p><em>Spoiler: 87 GB of it was the same 31 MB file, copied 2,852 times.</em></p>
 
           <hr/>
+
+          <h2>How much space does Claude Code take?</h2>
+
+          <p><strong>The program itself is one file of 313 MB</strong> (version 2.1.357 on Windows, December 2026). The installer keeps older versions next to it: I have three, 0.8 GB together.</p>
+
+          <p><strong>What it leaves behind while it works is much bigger.</strong> On my PC that reached 139 GB in October 2026. Two months later, after a cleanup, it is about 50 GB. You can <a href="#cleanup">go straight to the cleanup</a> or read how it got there.</p>
+
+          <hr/>
+
+          <h2>It started with a 4 GB folder</h2>
 
           <p>I right-clicked <code>C:\Users\me\.claude</code>, hit Properties, and got 4.19 GB across 20,165 files. My first reaction was everyone's first reaction: what is this, and can I delete it?</p>
 
@@ -260,10 +286,10 @@ foreach ($p in $places) {
               <tr><th>Folder</th><th>What it holds</th><th class="num">Size</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>%USERPROFILE%\.claude</code></td><td>Transcripts, settings, skills, plugins, memory</td><td class="num">4.2 GB</td></tr>
-              <tr><td><code>%TEMP%\claude</code></td><td>A scratchpad and task output for every session</td><td class="num">124.9 GB</td></tr>
-              <tr><td><code>%APPDATA%\Claude</code></td><td>The Claude desktop app, including its Cowork VM image</td><td class="num">9.3 GB</td></tr>
-              <tr><td><code>%USERPROFILE%\.local\share\claude</code></td><td>Native installer: one binary per version</td><td class="num">0.7 GB</td></tr>
+              <tr><td><code>%USERPROFILE%\<wbr>.claude</code></td><td>Transcripts, settings, skills, plugins, memory</td><td class="num">4.2 GB</td></tr>
+              <tr><td><code>%TEMP%\<wbr>claude</code></td><td>A scratchpad and task output for every session</td><td class="num">124.9 GB</td></tr>
+              <tr><td><code>%APPDATA%\<wbr>Claude</code></td><td>The Claude desktop app, including its Cowork VM image</td><td class="num">9.3 GB</td></tr>
+              <tr><td><code>%USERPROFILE%\<wbr>.local\<wbr>share\<wbr>claude</code></td><td>Native installer: one binary per version</td><td class="num">0.7 GB</td></tr>
               <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>~139 GB</strong></td></tr>
             </tbody>
           </table>
@@ -285,10 +311,6 @@ foreach ($p in $places) {
             <li><strong>366 throwaway Chrome profiles</strong>: 9.9 GB</li>
             <li>The other ~20 GB: 150,000 HTML files, 23,000 PNGs, 3,000 SQLite databases and more</li>
           </ul>
-
-          <!-- GIF 1 (LICEcap, record BEFORE deleting): Everything search "de440s.bsp" showing "2,852 objects" in the status bar.
-               Save as public/img/blog/claude-disk-everything.gif and replace this comment with:
-               <img src="../public/img/blog/claude-disk-everything.gif" alt="Everything search for de440s.bsp returning 2,852 copies of the same 31 MB file inside the Claude Code temp folder" loading="lazy" width="..." height="..."/> -->
 
           <p>Nothing was broken. The agent did exactly what it was told: put temporary files in the temporary folder. Nobody told it that a 31 MB file shouldn't be copied 2,852 times.</p>
 
@@ -318,7 +340,7 @@ foreach ($p in $places) {
 
           <hr/>
 
-          <h2>The cleanup, step by step</h2>
+          <h2 id="cleanup">Not enough disk space? The cleanup, step by step</h2>
 
           <p><strong>1. Find the weight.</strong> The PowerShell snippet above gives you totals. For the details I use <a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a>: turn on <em>Tools → Options → Indexes → Index folder size</em>, then search <code>temp\claude\ size:&gt;20mb</code> and sort by name. The same filename hundreds of times means an agent was copying something. Searching <code>de440s.bsp</code> found all 2,852 copies in under a second.</p>
 
@@ -330,10 +352,7 @@ foreach ($p in $places) {
 
           <p>If something refuses with "file in use", use <a href="https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith" target="_blank" rel="noopener">PowerToys File Locksmith</a>: right-click the folder, choose <em>Unlock with File Locksmith</em>, and it shows which process holds the lock (typically a leftover headless Chrome or Node) and lets you end it.</p>
 
-          <!-- GIF 2 (LICEcap): the delete, or File Locksmith listing the locking process.
-               Save as public/img/blog/claude-disk-cleanup.gif, alt="Deleting the Claude Code temp folder from PowerShell, with PowerToys File Locksmith showing the process that held a lock" -->
-
-          <p><strong>3. Remove old binaries.</strong> The native installer keeps previous versions. Run <code>claude --version</code>, then delete the other folders in <code>%USERPROFILE%\.local\share\claude\versions</code>. That freed 460 MB for me.</p>
+          <p><strong>3. Remove old binaries.</strong> The native installer keeps previous versions. Run <code>claude --version</code>, then delete the others in <code>%USERPROFILE%\.local\share\claude\versions</code>. My two old ones take 474 MB.</p>
 
           <p><strong>4. Optional: move the temp tree off C:.</strong> Set the <code>CLAUDE_CODE_TMPDIR</code> environment variable to a folder on a bigger drive, and the whole scratchpad tree lives there instead.</p>
 
@@ -343,7 +362,7 @@ foreach ($p in $places) {
 
           <h2>The real fix: one paragraph in CLAUDE.md</h2>
 
-          <p>Cleaning up is a one-off. Next week the agent will do the same thing again. So the project's <code>CLAUDE.md</code> gets this:</p>
+          <p>Cleaning up is a one-off. Next week the agent will do the same thing again. So this is what belongs in the project's <code>CLAUDE.md</code>:</p>
 
 <pre><code>## Scratchpad hygiene
 - Never copy app/data/ into the scratchpad. Reference the repo path instead (de440s.bsp is 31 MB).
@@ -362,20 +381,26 @@ foreach ($p in $places) {
 
           <hr/>
 
-          <h2>Before and after</h2>
+          <h2>Two months later</h2>
+
+          <p>I ran the same measurement again on January 2, 2027.</p>
 
           <table>
             <thead>
-              <tr><th>Folder</th><th class="num">Before</th><th class="num">After</th></tr>
+              <tr><th>Folder</th><th class="num">October 2026</th><th class="num">January 2027</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>%TEMP%\claude</code></td><td class="num">124.9 GB</td><td class="num">TBD</td></tr>
-              <tr><td><code>.claude</code></td><td class="num">4.2 GB</td><td class="num">TBD</td></tr>
-              <tr><td><code>.local\share\claude</code></td><td class="num">0.7 GB</td><td class="num">TBD</td></tr>
-              <tr><td><code>%APPDATA%\Claude</code></td><td class="num">9.3 GB</td><td class="num">9.3 GB (left alone)</td></tr>
-              <tr><td><strong>Total</strong></td><td class="num"><strong>~139 GB</strong></td><td class="num"><strong>TBD</strong></td></tr>
+              <tr><td><code>%TEMP%\<wbr>claude</code></td><td class="num">124.9 GB</td><td class="num">28.3 GB</td></tr>
+              <tr><td><code>.claude</code></td><td class="num">4.2 GB</td><td class="num">7.8 GB</td></tr>
+              <tr><td><code>.local\<wbr>share\<wbr>claude</code></td><td class="num">0.7 GB</td><td class="num">0.8 GB</td></tr>
+              <tr><td><code>%APPDATA%\<wbr>Claude</code></td><td class="num">9.3 GB</td><td class="num">12.9 GB</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>~139 GB</strong></td><td class="num"><strong>~50 GB</strong></td></tr>
             </tbody>
           </table>
+
+          <p>The 31 MB file that caused the mess is down from 2,852 copies to 5. But the temp folder is filling up again, and the pattern is the same: one session on my game, started on December 26, holds half of it. That is 14.7 GB, including 13,274 PNG images.</p>
+
+          <p>Two other folders grew on their own. <code>.claude</code> now holds 7.2 GB of transcripts, and the desktop app's VM files went up to 10.6 GB. So this is not a one-time cleanup. Measure again every month or two.</p>
 
           <hr/>
 
@@ -387,7 +412,7 @@ foreach ($p in $places) {
 
           <p>The full list of what lives in <code>.claude</code>, and what the sweep covers, is in the official docs: <a href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener">Claude Code, the .claude directory</a>.</p>
 
-          <blockquote>Tools used: <a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a> to find the files, <a href="https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith" target="_blank" rel="noopener">PowerToys File Locksmith</a> for the locked ones, and <a href="https://www.cockos.com/licecap/" target="_blank" rel="noopener">LICEcap</a> for the GIFs in this post.</blockquote>
+          <blockquote>Tools used: <a href="https://www.voidtools.com/" target="_blank" rel="noopener">Everything</a> to find the files and <a href="https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith" target="_blank" rel="noopener">PowerToys File Locksmith</a> for the locked ones.</blockquote>
 
           <p>Thank <strong>you</strong> for reading.</p>
 

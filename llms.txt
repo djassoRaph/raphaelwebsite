@@ -15,7 +15,7 @@
 
 ## Blog
 - [Web Blog](https://raphaelreck.com/blog/): Software blog by Raphaël Reck — AI projects, bugs I've hit, architectural decisions. Posts on tools I build and how I think about tech. Wednesdays.
-- [Claude Code was using 139 GB of my disk. Only 4 GB was in .claude](https://raphaelreck.com/blog/claude-code-disk-space-windows.html): My .claude folder was 4 GB. Claude Code's real footprint on Windows was 139 GB, mostly in %TEMP%\claude. Where it hides and what's safe to delete.
+- [Claude Code was using 139 GB of my disk. Only 4 GB was in .claude](https://raphaelreck.com/blog/claude-code-disk-space-windows.html): Claude Code is one 313 MB file, but its leftovers filled 139 GB of my Windows PC. Where they hide, what is safe to delete, and how much grew back.
 - [The mouse isn't yours](https://raphaelreck.com/blog/the-mouse-isnt-yours.html): A lost wireless mouse dongle, a two-hour support runaround, and the proprietary-pairing trap that turns a working mouse into landfill. Why I spec Bluetooth now.
 - [BMAD, Loops, and the Initiative Problem](https://raphaelreck.com/blog/bmad-loops-and-the-initiative-problem.html): Picking a back-burner project back up with the BMAD-method, running into agents that won't take initiative, and wondering whether that's the framework or my own closing prompts.
 - [I asked the AI what I should ask the AI](https://raphaelreck.com/blog/reverse-prompt.html): A reverse prompt that flipped how I work with AI, why I use it as a memory-keeper and not a coach, and the small differences between models that actually matter.
