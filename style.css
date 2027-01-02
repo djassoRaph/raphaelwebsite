@@ -727,6 +727,7 @@ img.framework {
   right: -320px; /* Hidden off-screen to the right */
   width: 280px;
   height: 100vh;
+  height: 100dvh; /* the part of the screen the browser bar leaves free */
   background: #fff;
   z-index: 999;
   transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
